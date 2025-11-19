@@ -57,6 +57,12 @@ public class AnaliseFraudeService {
             alertas.add("MOVIMENTO_NULO_SUSPEITO_DE_BOT");
         }
 
+        // REGRA 5: Conta Laranja (Poucos Contatos)
+        Integer contagem = request.contagemContatos();
+        if (contagem != null && contagem < 50) {
+            alertas.add("CONTA_LARANJA_POUCOS_CONTATOS");
+        }
+
         // --- DECISÃO FINAL ---
         if (!alertas.isEmpty()) {
             resultado = "SUSPEITA";
@@ -72,6 +78,8 @@ public class AnaliseFraudeService {
         analise.setAcelerometroX(sensores.acelerometroX());
         analise.setAcelerometroY(sensores.acelerometroY());
         analise.setAcelerometroZ(sensores.acelerometroZ());
+        analise.setAcelerometroZ(sensores.acelerometroZ());
+        analise.setContagemContatos(contagem);
 
         return analise; // Será salvo pelo TransacaoService
     }

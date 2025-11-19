@@ -29,4 +29,7 @@ public class AnaliseFraude {
     private Double acelerometroX;
     private Double acelerometroY;
     private Double acelerometroZ;
+
+    @Column(name = "contagem_contatos")
+    private Integer contagemContatos;
 }

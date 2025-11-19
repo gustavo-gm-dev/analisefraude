@@ -16,6 +16,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/clientes") // Define o caminho base para todos os endpoints de cliente
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class ClienteController {
 
     private final ClienteService clienteService;

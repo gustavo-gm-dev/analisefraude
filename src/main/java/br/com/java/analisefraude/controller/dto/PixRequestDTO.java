@@ -9,6 +9,7 @@ import java.math.BigDecimal;
 public record PixRequestDTO(
         @NotNull BigDecimal valor,
         @NotBlank String chaveDestino,
-        @Valid SensorDataDTO dadosSensor // @Valid para validar o objeto aninhado
+        @Valid SensorDataDTO dadosSensor, // @Valid para validar o objeto aninhado
+        Integer contagemContatos
 ) {
 }

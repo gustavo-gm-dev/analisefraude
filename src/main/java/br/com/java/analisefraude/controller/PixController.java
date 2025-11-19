@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/pix")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class PixController {
 
     private final TransacaoService transacaoService;
